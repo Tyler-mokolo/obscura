@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand | Obscura</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .brand-hero {
+      padding-top: 8rem;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black-light);
+      border-bottom: 1px solid var(--gray-dark);
+    }
+    .brand-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(229, 9, 20, 0.1) 0%, transparent 60%);
+    }
+    .brand-hero-content { position: relative; z-index: 1; max-width: 800px; padding: 3rem 2rem; }
+    .brand-hero-logo {
+      width: 120px; height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      margin-bottom: 1.5rem;
+    }
+    .brand-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .brand-hero-city {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .brand-hero-desc {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .brand-story-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .brand-story-section h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .brand-story-section h2 span { color: var(--red); }
+    .brand-story-text {
+      color: var(--gray);
+      font-size: 1.1rem;
+      line-height: 2;
+      text-align: center;
+    }
+    .brand-story-text::first-letter {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--red);
+      float: left;
+      line-height: 1;
+      margin-right: 0.5rem;
+      margin-top: -0.2rem;
+    }
+    .brand-products-section {
+      padding: 4rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .brand-products-section h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    .brand-products-section h2 span { color: var(--red); }
+    .brand-not-found {
+      text-align: center;
+      padding: 8rem 2rem;
+    }
+    .brand-not-found h2 {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .brand-not-found p { color: var(--gray); margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="glitch-logo">OBSCURA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="brands.html">Brands</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="favorites.html" class="nav-icon"><i class="fa-regular fa-heart"></i><span class="count-badge fav-count" style="display:none">0</span></a>
+        <button class="nav-icon" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span class="count-badge cart-count" style="display:none">0</span></button>
+        <button class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>YOUR CART</h3><button class="cart-close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="cart-items" id="cart-items-container">
+      <div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Your cart is empty</p><a href="shop.html" class="btn btn-outline" style="margin-top:1rem">Start Shopping</a></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">R0</span></div>
+      <div class="cart-total"><span>TOTAL</span><span id="cart-total">R0</span></div>
+      <a href="checkout.html" class="btn btn-primary" onclick="closeCart()">Checkout</a>
+      <a href="cart.html" class="btn btn-ghost" style="margin-top:0.75rem;width:100%" onclick="closeCart()">View Cart</a>
+    </div>
+  </div>
+  <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="brands.html">Brands</a>
+    <a href="favorites.html">Favorites</a><a href="cart.html">Cart</a><a href="about.html">About</a>
+  </div>
+  <div class="mobile-menu-backdrop" id="mobile-backdrop" onclick="closeMobileMenu()"></div>
+  <div class="toast-container" id="toast-container"></div>
+
+  <div id="brand-content">
+    <!-- Loaded dynamically -->
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="glitch-logo">OBSCURA</a>
+        <p>South Africa's premier marketplace for local and underground streetwear brands.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?category=tees">T-Shirts</a>
+        <a href="shop.html?category=hoodies">Hoodies</a>
+        <a href="shop.html?category=footwear">Footwear</a>
+      </div>
+      <div class="footer-col">
+        <h4>Brands</h4>
+        <a href="brands.html">All Brands</a>
+        <a href="shop.html?brand=bornfast">Born Fast</a>
+        <a href="shop.html?brand=cptcollective">CPT Collective</a>
+        <a href="shop.html?brand=townshipt">Township Threads</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="about.html">About Us</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Obscura. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    async function initBrandPage() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      if (!slug) {
+        document.getElementById('brand-content').innerHTML = `
+          <div class="brand-not-found">
+            <h2>BRAND NOT FOUND</h2>
+            <p>This brand doesn't exist or has been removed.</p>
+            <a href="brands.html" class="btn btn-primary" style="width:auto;display:inline-flex">View All Brands</a>
+          </div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch('php/api/brand.php?slug=' + slug);
+        const data = await res.json();
+
+        if (!data.brand) {
+          document.getElementById('brand-content').innerHTML = `
+            <div class="brand-not-found">
+              <h2>BRAND NOT FOUND</h2>
+              <p>This brand doesn't exist or has been removed.</p>
+              <a href="brands.html" class="btn btn-primary" style="width:auto;display:inline-flex">View All Brands</a>
+            </div>`;
+          return;
+        }
+
+        const b = data.brand;
+        const products = data.products || [];
+
+        let html = `
+          <section class="brand-hero">
+            <div class="brand-hero-content">
+              ${b.logo_url ? `<img src="${b.logo_url}" alt="${b.name}" class="brand-hero-logo">` : ''}
+              <h1>${b.name}</h1>
+              <div class="brand-hero-city"><i class="fa-solid fa-location-dot"></i> ${b.city}</div>
+              <p class="brand-hero-desc">${b.description || ''}</p>
+              <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                <span style="color:var(--gray);font-size:0.85rem;"><strong style="color:var(--white);">${products.length}</strong> Products</span>
+                <span style="color:var(--gray);">|</span>
+                <span style="color:var(--gray);font-size:0.85rem;"><strong style="color:var(--white);">${b.product_count || 0}</strong> Active</span>
+              </div>
+            </div>
+          </section>
+        `;
+
+        if (b.brand_story) {
+          html += `
+            <section class="brand-story-section">
+              <h2>THE <span>STORY</span></h2>
+              <div class="brand-story-text">${b.brand_story}</div>
+            </section>
+          `;
+        }
+
+        if (products.length > 0) {
+          html += `
+            <section class="brand-products-section">
+              <h2>FROM <span>${b.name.toUpperCase()}</span></h2>
+              <div class="products-grid" id="brand-products"></div>
+            </section>
+          `;
+        }
+
+        document.getElementById('brand-content').innerHTML = html;
+
+        // Render products
+        if (products.length > 0) {
+          const grid = document.getElementById('brand-products');
+          grid.innerHTML = products.map(p => {
+            const img = p.images && p.images[0] ? p.images[0] : (p.main_image || '');
+            const fav = isFavorited(p.id);
+            return `
+              <div class="product-card" data-id="${p.id}">
+                <div class="product-img-wrap">
+                  ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+                  <img src="${img}" alt="${p.name}" class="product-img" loading="lazy">
+                  <div class="product-actions">
+                    <button class="product-action-btn ${fav ? 'favorited' : ''}" onclick="event.stopPropagation(); toggleFavCard(this, ${p.id})">
+                      <i class="fa-${fav ? 'solid' : 'regular'} fa-heart"></i>
+                    </button>
+                    <a href="product.html?id=${p.id}" class="product-action-btn">View</a>
+                  </div>
+                </div>
+                <div class="product-info">
+                  <div class="product-brand">${b.name}</div>
+                  <div class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+                  <div class="product-price">R${p.price}</div>
+                  <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <span>${p.rating}</span>
+                    <span>(${p.reviews})</span>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+      } catch (e) {
+        console.error(e);
+        document.getElementById('brand-content').innerHTML = `
+          <div class="brand-not-found">
+            <h2>SOMETHING WENT WRONG</h2>
+            <p>Couldn't load this brand. Please try again later.</p>
+            <a href="brands.html" class="btn btn-primary" style="width:auto;display:inline-flex">View All Brands</a>
+          </div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadAllData();
+      initNavbar();
+      updateCartCount();
+      updateFavCount();
+      renderCartItems();
+      initBrandPage();
+
+      document.getElementById('cart-backdrop')?.addEventListener('click', closeCart);
+      document.getElementById('mobile-backdrop')?.addEventListener('click', closeMobileMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeCart(); closeMobileMenu(); }
+      });
+    });
+  </script>
+</body>
+</html>

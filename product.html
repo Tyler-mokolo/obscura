@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Obscura</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="glitch-logo">OBSCURA</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li><li><a href="shop.html" class="active">Shop</a></li><li><a href="brands.html" class="">Brands</a></li><li><a href="about.html" class="">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="favorites.html" class="nav-icon" title="Favorites">
+        <i class="fa-regular fa-heart"></i>
+        <span class="count-badge fav-count" style="display:none">0</span>
+      </a>
+      <button class="nav-icon" onclick="openCart()" title="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="count-badge cart-count" style="display:none">0</span>
+      </button>
+      <button class="hamburger" onclick="openMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+  <div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-container">
+    <div class="cart-empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+      <a href="shop.html" class="btn btn-outline" style="margin-top:1rem">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cart-subtotal">R0</span>
+    </div>
+    <div class="cart-total">
+      <span>TOTAL</span>
+      <span id="cart-total">R0</span>
+    </div>
+    <a href="checkout.html" class="btn btn-primary" onclick="closeCart()">Checkout</a>
+    <a href="cart.html" class="btn btn-ghost" style="margin-top:0.75rem;width:100%" onclick="closeCart()">View Cart</a>
+  </div>
+</div>
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="brands.html">Brands</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="cart.html">Cart</a>
+  <a href="about.html">About</a>
+</div>
+<div class="mobile-menu-backdrop" id="mobile-backdrop" onclick="closeMobileMenu()"></div>
+  <div class="toast-container" id="toast-container"></div>
+
+  <div class="product-detail">
+  <div class="product-detail-grid">
+    <div>
+      <img id="pd-img" src="" alt="" class="product-detail-img">
+    </div>
+    <div class="product-detail-info">
+      <div class="product-detail-brand" id="pd-brand">Brand</div>
+      <h1 id="pd-name">Product Name</h1>
+      <div class="product-detail-price" id="pd-price">R0</div>
+      <p class="product-detail-desc">
+        Premium quality streetwear piece crafted for the underground culture. 
+        Designed and produced by local South African creators. Limited quantities available.
+      </p>
+
+      <div class="size-selector">
+        <label>Select Size</label>
+        <div class="size-options" id="pd-sizes"></div>
+      </div>
+
+      <div class="product-detail-actions">
+        <button class="btn btn-primary" id="pd-add-cart">
+          <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+        </button>
+        <button class="btn btn-ghost" id="pd-fav-btn" style="flex:0.5">
+          <i class="fa-regular fa-heart"></i> Favorite
+        </button>
+      </div>
+
+      <div class="product-meta">
+        <div class="product-meta-item">
+          <span>Shipping</span>
+          <span>Free over R1000</span>
+        </div>
+        <div class="product-meta-item">
+          <span>Returns</span>
+          <span>14-day easy returns</span>
+        </div>
+        <div class="product-meta-item">
+          <span>Authenticity</span>
+          <span>100% verified local brand</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--black-light); margin:0; max-width:100%; padding:5rem 2rem;">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div class="section-header">
+      <span class="section-label">More From Brand</span>
+      <h2 class="section-title">YOU MIGHT <span>LIKE</span></h2>
+    </div>
+    <div class="products-grid" id="related-products"></div>
+  </div>
+</section>
+
+  <footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="glitch-logo">OBSCURA</a>
+      <p>South Africa's premier marketplace for local and underground streetwear brands. Discover the next generation of fashion.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html">All Products</a>
+      <a href="shop.html?category=tees">T-Shirts</a>
+      <a href="shop.html?category=hoodies">Hoodies</a>
+      <a href="shop.html?category=footwear">Footwear</a>
+      <a href="shop.html?category=accessories">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Brands</h4>
+      <a href="shop.html?brand=bornfast">Born Fast</a>
+      <a href="shop.html?brand=cptcollective">CPT Collective</a>
+      <a href="shop.html?brand=durbanheat">Durban Heat</a>
+      <a href="shop.html?brand=townshipt">Township Threads</a>
+      <a href="brands.html">View All</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="about.html">About Us</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns</a>
+      <a href="#">Size Guide</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Obscura. All rights reserved. Powered by underground culture.</p>
+    <div class="footer-social">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

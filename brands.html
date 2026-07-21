@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brands | Obscura</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="glitch-logo">OBSCURA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="brands.html" class="active">Brands</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="favorites.html" class="nav-icon"><i class="fa-regular fa-heart"></i><span class="count-badge fav-count" style="display:none">0</span></a>
+        <button class="nav-icon" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span class="count-badge cart-count" style="display:none">0</span></button>
+        <button class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3>YOUR CART</h3><button class="cart-close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="cart-items" id="cart-items-container">
+      <div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Your cart is empty</p><a href="shop.html" class="btn btn-outline" style="margin-top:1rem">Start Shopping</a></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">R0</span></div>
+      <div class="cart-total"><span>TOTAL</span><span id="cart-total">R0</span></div>
+      <a href="checkout.html" class="btn btn-primary" onclick="closeCart()">Checkout</a>
+      <a href="cart.html" class="btn btn-ghost" style="margin-top:0.75rem;width:100%" onclick="closeCart()">View Cart</a>
+    </div>
+  </div>
+  <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="brands.html">Brands</a>
+    <a href="favorites.html">Favorites</a><a href="cart.html">Cart</a><a href="about.html">About</a>
+  </div>
+  <div class="mobile-menu-backdrop" id="mobile-backdrop" onclick="closeMobileMenu()"></div>
+  <div class="toast-container" id="toast-container"></div>
+
+  <div class="section" style="padding-top:8rem;">
+    <div class="section-header">
+      <span class="section-label">Directory</span>
+      <h2 class="section-title">LOCAL <span>BRANDS</span></h2>
+      <p style="color:var(--gray);margin-top:1rem;max-width:600px;margin-left:auto;margin-right:auto;">
+        Every brand has a story. Click on any brand to discover their journey, their philosophy, and their products.
+      </p>
+    </div>
+    <div class="brands-grid" id="brands-grid"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="glitch-logo">OBSCURA</a>
+        <p>South Africa's premier marketplace for local and underground streetwear brands.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?category=tees">T-Shirts</a>
+        <a href="shop.html?category=hoodies">Hoodies</a>
+        <a href="shop.html?category=footwear">Footwear</a>
+      </div>
+      <div class="footer-col">
+        <h4>Brands</h4>
+        <a href="brands.html">All Brands</a>
+        <a href="brand.html?slug=bornfast">Born Fast</a>
+        <a href="brand.html?slug=cptcollective">CPT Collective</a>
+        <a href="brand.html?slug=townshipt">Township Threads</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="about.html">About Us</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Obscura. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Override brands page rendering to link to brand detail pages
+    function initBrandsPage() {
+      const grid = document.getElementById('brands-grid');
+      if (!grid) return;
+
+      const brands = getAllBrands();
+      grid.innerHTML = brands.map(b => `
+        <a href="brand.html?slug=${b.slug}" class="brand-card">
+          <div class="brand-card-img-wrap">
+            <img src="${b.logo_url}" alt="${b.name}" class="brand-card-img">
+          </div>
+          <div class="brand-card-info">
+            <div class="brand-card-name">${b.name}</div>
+            <div class="brand-card-city">${b.city}</div>
+            <div class="brand-card-desc">${b.description}</div>
+            <div style="color: var(--red); font-size: 0.75rem; margin-top: 0.75rem; font-weight: 600;">${b.product_count || 0} Products</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadAllData();
+      initNavbar();
+      updateCartCount();
+      updateFavCount();
+      renderCartItems();
+      initBrandsPage();
+
+      document.getElementById('cart-backdrop')?.addEventListener('click', closeCart);
+      document.getElementById('mobile-backdrop')?.addEventListener('click', closeMobileMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeCart(); closeMobileMenu(); }
+      });
+    });
+  </script>
+</body>
+</html>
